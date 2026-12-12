@@ -59,14 +59,15 @@ a:focus-visible {
 
 /* Home and simple pages: the CV's 11 pt body is 1rem here, its 15 pt
    headings 15/11 rem, its 12.6 pt leading 12.6/11 rem, and the gap under
-   a heading its 8.19 pt. */
+   a heading its 8.19 pt. Body text on simple pages is 1.2 times that
+   (Duncan, 2026-12-11); the home page keeps the CV's sizes. */
 
 .simple {
   max-width: 36rem;
   margin: 0 auto;
   padding: 4rem 1.25rem;
-  font-size: 1rem;
-  line-height: calc(12.6rem / 11);
+  font-size: 1.2rem;
+  line-height: calc(1.2 * 12.6rem / 11);
 }
 
 /* Page titles 2.5 times the CV's 15 pt headings (Duncan, 2026-12-11),
@@ -81,7 +82,7 @@ a:focus-visible {
    photograph (class has-photo): in the left half with the text in the right
    half, or above the text on narrow screens. Without JavaScript there is
    no photo and the text keeps the single-column layout. */
-.home { font-size: calc(13rem / 11); }
+.home { font-size: calc(13rem / 11); line-height: calc(12.6rem / 11); }
 .home h1 { text-transform: uppercase; }
 .home ul { margin-top: 1.5rem; list-style: disc; padding-left: 1.25em; }
 .home li { font-size: calc(17rem / 11); line-height: 1.35; }
@@ -149,8 +150,8 @@ a:focus-visible {
 
 /* Section headings on simple pages: the CV's 15 pt bold headings. */
 .simple h2 {
-  font-size: calc(15rem / 11);
-  line-height: calc(18rem / 11);
+  font-size: calc(1.2 * 15rem / 11);
+  line-height: calc(1.2 * 18rem / 11);
   font-weight: 700;
   margin-top: 2rem;
 }
@@ -161,12 +162,12 @@ a:focus-visible {
 
 /* Publication list (Physics): hanging indent, as on the CV. */
 .pub-list { margin-top: calc(8.89rem / 11); }
-.pub-list li { padding-left: 1.8rem; text-indent: -1.8rem; overflow-wrap: anywhere; }
+.pub-list li { padding-left: 1.8em; text-indent: -1.8em; overflow-wrap: anywhere; }
 .pub-list li + li { margin-top: 0.75rem; }
 .pub-note { margin-top: 0.75rem; font-style: italic; }
 
-/* Copyright footer on every page except home. The year is updated each
-   January (see CLAUDE.md). */
+/* Copyright footer, only on pages with material to protect (see CLAUDE.md).
+   The year is updated each January. */
 .site-footer {
   padding: 0 1.25rem 2rem;
   text-align: center;
