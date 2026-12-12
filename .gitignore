@@ -1,0 +1,6 @@
+.DS_Store
+# Source PDFs Duncan drops in the root; the hosted copy is cv/Duncan-MacIntyre-CV.pdf
+/*.pdf
+
+# Design mockups: local only, never published
+/mockups/

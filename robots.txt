@@ -1,0 +1,121 @@
+# robots.txt for duncanmacintyre.ca
+#
+# Policy: browsing and search indexing are welcome. Using this site's content
+# to train AI models, or collecting it for third-party datasets, is not.
+# AI tools may use it as input when answering questions (ai-input=yes).
+#
+# Content-Signal: Cloudflare Content Signals Policy (contentsignals.org).
+# Content-Usage: IETF AI Preferences draft (draft-ietf-aipref-attach).
+# The block list is based on github.com/ai-robots-txt/ai.robots.txt
+# (checked 2026-12-11), keeping search crawlers and user-initiated
+# assistants and agents allowed. Crawlers that serve both search and AI data
+# products (e.g. Amazonbot, Bravebot) are blocked. Crawler names change:
+# recheck when editing.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Content-Usage: train-ai=n
+Allow: /
+
+# AI training and data-collection crawlers
+User-agent: AgentDataBot
+User-agent: AgentTimes
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: aiHitBot
+User-agent: Amazonbot
+User-agent: anthropic-ai
+User-agent: ApifyBot
+User-agent: ApifyWebsiteContentCrawler
+User-agent: Applebot-Extended
+User-agent: Awario
+User-agent: bedrockbot
+User-agent: BixelBot
+User-agent: Bravebot
+User-agent: Brightbot
+User-agent: Brightbot 1.0
+User-agent: Bytespider
+User-agent: CCBot
+User-agent: ChatGLM-Spider
+User-agent: ClaudeBot
+User-agent: CloudflareBrowserRenderingCrawler
+User-agent: CloudVertexBot
+User-agent: cohere-training-data-crawler
+User-agent: Cotoyogi
+User-agent: CragCrawler
+User-agent: Crawl4AI
+User-agent: Crawlspace
+User-agent: Datenbank Crawler
+User-agent: DeepSeekBot
+User-agent: Diffbot
+User-agent: DoubaoBot
+User-agent: Echobot Bot
+User-agent: EchoboxBot
+User-agent: ElevenlabsCrawler
+User-agent: ERNIEBot
+User-agent: ExaBot
+User-agent: FacebookBot
+User-agent: Factset_spyderbot
+User-agent: FirecrawlAgent
+User-agent: FriendlyCrawler
+User-agent: Google-CloudVertexBot
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: GoogleOther-Image
+User-agent: GoogleOther-Video
+User-agent: GPTBot
+User-agent: HenkBot
+User-agent: Hunyuan
+User-agent: ICC-Crawler
+User-agent: ImagesiftBot
+User-agent: imageSpider
+User-agent: img2dataset
+User-agent: ISSCyberRiskCrawler
+User-agent: Kangaroo Bot
+User-agent: KimiBot
+User-agent: laion-huggingface-processor
+User-agent: LAIONDownloader
+User-agent: LCC
+User-agent: Lightpanda
+User-agent: Linguee Bot
+User-agent: Meta-ExternalAgent
+User-agent: meta-externalagent
+User-agent: MistralAI-Training
+User-agent: MoonshotBot
+User-agent: Mozilla-Tabstack
+User-agent: MyCentralAIScraperBot
+User-agent: NagetBot
+User-agent: netEstate Imprint Crawler
+User-agent: newsai
+User-agent: omgili
+User-agent: omgilibot
+User-agent: PanguBot
+User-agent: Panscient
+User-agent: panscient.com
+User-agent: Poseidon Research Crawler
+User-agent: QueritBot
+User-agent: QwenBot
+User-agent: SBIntuitionsBot
+User-agent: Scrapy
+User-agent: SemrushBot-OCOB
+User-agent: ShapBot
+User-agent: Sidetrade indexer bot
+User-agent: Spider
+User-agent: SunriseTranscriptionReach
+User-agent: TavilyBot
+User-agent: Terra Cotta
+User-agent: TerraCotta
+User-agent: Thinkbot
+User-agent: TikTokSpider
+User-agent: Timpibot
+User-agent: VelenPublicWebCrawler
+User-agent: WARDBot
+User-agent: webzio-extended
+User-agent: Webzio-Extended
+User-agent: xAI-Grok
+User-agent: YaK
+User-agent: YandexAdditional
+User-agent: YandexAdditionalBot
+User-agent: YiBot
+User-agent: YouBot
+Disallow: /

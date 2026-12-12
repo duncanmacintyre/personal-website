@@ -1,0 +1,260 @@
+/* CV page: a replica of the two-page landscape PDF resume.
+
+   Every length is in PDF points, written calc(N * var(--u)), so values can
+   be checked directly against the PDF. --u is one PDF point: 1rem/11 makes
+   the 11 pt body text 1rem. Vertical gaps were derived from the PDF's
+   baseline positions (Charter: ascent 0.98 em, descent 0.236 em).
+
+   Narrow screens: one column. Wide screens: the PDF's pages ("sheets"),
+   792 x 612 pt, two columns on page 1 and three on page 2. Print: the
+   sheets at their true size on landscape letter paper. */
+
+.cv {
+  --u: calc(1rem / 11);
+  font-size: calc(11 * var(--u));
+  line-height: calc(12.6 * var(--u));
+}
+
+/* Links: a thin underline through the descenders, as in the PDF. */
+.cv a {
+  text-decoration-thickness: calc(0.6 * var(--u));
+  text-underline-offset: calc(1.6 * var(--u));
+}
+/* Links the PDF shows without an underline (class "quiet") are underlined
+   on screen so they read as links (Duncan, 2026-12-11), but not in print,
+   where the page should match the PDF. */
+@media print { .cv a.quiet { text-decoration: none; } }
+
+.cv h2 {
+  font-size: calc(15 * var(--u));
+  line-height: calc(18 * var(--u));
+  font-weight: 700;
+}
+.cv h3 {
+  font-size: inherit;
+  font-weight: 700;
+  font-style: italic;
+}
+.cv .sub { font-style: italic; }
+
+.cv sup {
+  font-size: 0.6em;
+  line-height: 0;
+  vertical-align: 0;
+  position: relative;
+  top: -0.6em;
+}
+
+/* Bulleted and numbered lists with hanging text. */
+.cv .bullets > li, .cv .numbered > li { position: relative; }
+.cv .bullets > li::before {
+  content: "•";
+  position: absolute;
+  left: calc(-15.6 * var(--u));
+}
+.cv .numbered { counter-reset: n; }
+.cv .numbered > li { counter-increment: n; }
+.cv .numbered > li::before {
+  content: counter(n) ".";
+  position: absolute;
+  left: calc(-18 * var(--u));
+}
+
+/* Site navigation (not part of the CV; hidden in print). */
+.cv-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: calc(72rem + 2px);
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+
+/* ---------- Page 1 ---------- */
+
+.sheet-1 { padding-top: calc(25.6 * var(--u)); }
+
+.cv-head { text-align: center; }
+.cv-head h1 {
+  font-size: calc(15 * var(--u));
+  line-height: calc(18 * var(--u));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cv-head .loc { margin-top: calc(8.19 * var(--u)); }
+.cv-head .tagline { margin-top: calc(9.4 * var(--u)); font-style: italic; }
+.sheet-1 .cols { margin-top: calc(29.9 * var(--u)); }
+
+/* Page 1 sets wrapped paragraph lines 11.2 pt apart; titles and dates 12.6. */
+.sheet-1 .bullets,
+.sheet-1 .courses,
+.sheet-1 .desc,
+.sheet-1 .pubs p { line-height: calc(11.2 * var(--u)); }
+
+.edu .entry:first-of-type { margin-top: calc(8.19 * var(--u)); }
+.edu .entry + .entry { margin-top: calc(9.3 * var(--u)); }
+.edu .bullets {
+  margin-top: calc(6.7 * var(--u));
+  padding-left: calc(29.7 * var(--u));
+}
+.edu .bullets > li + li { margin-top: calc(6 * var(--u)); }
+.courses {
+  margin-top: calc(7 * var(--u));
+  display: flex;
+}
+.courses > span { flex: none; width: calc(81.7 * var(--u)); }
+
+.pubs { margin-top: calc(15.1 * var(--u)); }
+.pubs p {
+  padding-left: calc(19.8 * var(--u));
+  text-indent: calc(-19.8 * var(--u));
+  margin-top: calc(6 * var(--u));
+}
+.pubs h2 + p { margin-top: calc(8.89 * var(--u)); }
+.pubs .p4 { margin-top: calc(7 * var(--u)); }
+.pubs .note { text-indent: 0; font-style: italic; }
+
+.work .entry:first-of-type { margin-top: calc(8.19 * var(--u)); }
+.work .entry + .entry { margin-top: calc(10.3 * var(--u)); }
+.work .entry.e2 { margin-top: calc(6.3 * var(--u)); }
+.work .desc {
+  margin-top: calc(4.7 * var(--u));
+  padding-left: calc(17 * var(--u));
+}
+
+/* ---------- Page 2 ---------- */
+
+.sheet-2 .bullets { padding-left: calc(15.6 * var(--u)); }
+.sheet-2 .numbered { padding-left: calc(18 * var(--u)); }
+.sheet-2 h2 + .bullets,
+.sheet-2 h2 + .numbered,
+.sheet-2 h2 + h3,
+.sheet-2 h2 + p { margin-top: calc(8.19 * var(--u)); }
+.sheet-2 .bullets > li + li,
+.sheet-2 .numbered > li + li { margin-top: calc(6 * var(--u)); }
+.sheet-2 section + section { margin-top: calc(15.8 * var(--u)); }
+
+.skills { margin-top: calc(11 * var(--u)); }
+
+.outdoor .para { margin-top: calc(5 * var(--u)); }
+.outdoor .label { margin-top: calc(12 * var(--u)); }
+.outdoor .label > span { display: inline-block; width: calc(81.2 * var(--u)); }
+.trips { margin-top: calc(6 * var(--u)); }
+.trips > li + li { margin-top: calc(6 * var(--u)); }
+.trips a { display: inline-block; width: calc(209.9 * var(--u)); max-width: 100%; }
+.outdoor .label + .numbered { margin-top: calc(6 * var(--u)); }
+.achievements p { margin-left: calc(7.5 * var(--u)); margin-top: calc(5 * var(--u)); }
+.achievements p:first-of-type { margin-top: calc(6 * var(--u)); }
+.achievements > li + li { margin-top: calc(5 * var(--u)); }
+.achievements > li + li + li { margin-top: calc(6 * var(--u)); }
+
+.running {
+  font-weight: 700;
+  text-transform: uppercase;
+  display: none;
+}
+
+.takeaways {
+  font-size: calc(12 * var(--u));
+  line-height: calc(13.5 * var(--u));
+  font-style: italic;
+  border: calc(0.6 * var(--u)) solid #000;
+  padding: calc(17.9 * var(--u)) calc(11.6 * var(--u)) calc(16.9 * var(--u));
+  max-width: calc(148 * var(--u));
+  margin-top: calc(15.8 * var(--u));
+}
+.takeaways .bullets {
+  margin-top: calc(6 * var(--u));
+  padding-left: calc(18.4 * var(--u));
+}
+.takeaways .bullets > li::before { left: calc(-18.4 * var(--u)); }
+
+.hobbies { margin-top: calc(15.8 * var(--u)); }
+
+/* ---------- Narrow screens: one column ---------- */
+
+@media not print {
+  .sheet { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .sheet-1 { padding-top: 2rem; }
+  .sheet-2 { padding-top: calc(15.8 * var(--u)); padding-bottom: 3rem; }
+  .sheet-1 .col + .col,
+  .sheet-2 .col + .col { margin-top: calc(15.8 * var(--u)); }
+  .sheet-2 .col:last-child .takeaways { margin-top: 0; }
+  .sheet { max-width: 40rem; margin: 0 auto; }
+}
+
+/* ---------- Sheets: wide screens and print ---------- */
+
+/* One column: the PDF's deliberate line breaks would leave ragged lines,
+   so let the text flow (each <br> has a space before it). */
+@media screen and (max-width: 63.99rem) {
+  .cv .courses br, .cv .pubs br { display: none; }
+}
+
+@media print, (min-width: 64rem) {
+  .cv .sheet {
+    position: relative;
+    width: calc(792 * var(--u));
+    min-height: calc(612 * var(--u));
+    max-width: none;
+    margin: 0 auto;
+  }
+  .cv .cols { display: grid; align-items: start; }
+  .cv .col + .col { margin-top: 0; }
+
+  .cv .sheet-1 {
+    padding: calc(25.6 * var(--u)) calc(36 * var(--u)) 0 calc(45.9 * var(--u));
+  }
+  .sheet-1 .cols {
+    grid-template-columns: calc(333.6 * var(--u)) calc(337.3 * var(--u));
+    column-gap: calc(39.2 * var(--u));
+  }
+
+  .cv .sheet-2 {
+    padding: calc(52.2 * var(--u)) calc(28 * var(--u)) 0 calc(27.8 * var(--u));
+  }
+  .sheet-2 .cols {
+    grid-template-columns: calc(245.7 * var(--u)) calc(275.3 * var(--u)) calc(174.6 * var(--u));
+    column-gap: calc(20.2 * var(--u));
+  }
+  /* Text in the middle column wraps at 567.9 pt (PDF breaks allow
+     567.4-568.4), slightly short of its 569 pt track. */
+  .sheet-2 .col:nth-child(2) { padding-right: calc(1.1 * var(--u)); }
+  .running {
+    display: block;
+    margin-top: calc(3.5 * var(--u));
+    margin-left: calc(13.5 * var(--u));
+    width: calc(148 * var(--u));
+    text-align: right;
+  }
+  .cv .sheet-2 .col:last-child .takeaways {
+    margin-top: calc(46.45 * var(--u));
+    margin-left: calc(13.5 * var(--u));
+    width: calc(148 * var(--u));
+  }
+  .hobbies { margin-top: calc(97.4 * var(--u)); }
+}
+
+@media screen and (min-width: 64rem) {
+  .cv { padding: 1.5rem 0 3rem; }
+  .cv .sheet { border: 1px solid #bbb; }
+  .cv .sheet + .sheet { margin-top: 1.5rem; }
+}
+
+/* Between 64rem and 75rem the sheets are drawn smaller (14px body). */
+@media screen and (min-width: 64rem) and (max-width: 74.99rem) {
+  .cv { --u: calc(0.875rem / 11); }
+  .cv-nav { max-width: calc(63rem + 2px); }
+}
+
+/* ---------- Print: true size on landscape letter ---------- */
+
+@page { size: letter landscape; margin: 0; }
+
+@media print {
+  .cv { --u: 1pt; }
+  .cv-nav { display: none; }
+  .cv .sheet { height: 612pt; overflow: hidden; break-after: page; }
+  .cv .sheet:last-child { break-after: auto; }
+  .cv a { color: #000; }
+}
