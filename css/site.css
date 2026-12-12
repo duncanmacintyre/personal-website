@@ -77,12 +77,56 @@ a:focus-visible {
   line-height: 1.2;
 }
 
-/* Home: slightly larger text, left-aligned, a bulleted list of pages. */
+/* Home: a bulleted list of pages under the name. js/home.js adds a random
+   photograph (class has-photo): in the left half with the text in the right
+   half, or above the text on narrow screens. Without JavaScript there is
+   no photo and the text keeps the single-column layout. */
 .home { font-size: calc(13rem / 11); }
 .home h1 { text-transform: uppercase; }
 .home ul { margin-top: 1.5rem; list-style: disc; padding-left: 1.25em; }
+.home li { font-size: calc(17rem / 11); line-height: 1.35; }
 .home li + li { margin-top: 0.5rem; }
-.home .soon { font-style: italic; }
+.home .soon { font-size: calc(13rem / 11); font-style: italic; }
+.home-photo { margin: 0; }
+.home-photo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 50vh;
+  max-height: 50svh;
+}
+
+.home.has-photo {
+  display: grid;
+  grid-template-areas: "photo" "text";
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.has-photo .home-text { grid-area: text; padding: 2rem 1.25rem 3rem; }
+.has-photo .home-photo { grid-area: photo; padding: 1.25rem 1.25rem 0; }
+
+@media (min-width: 40rem) {
+  .home.has-photo {
+    grid-template-areas: "photo text";
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .has-photo .home-text { align-self: center; padding: 3rem 2rem; }
+  .has-photo h1 { font-size: clamp(1.75rem, 4.2vw, calc(37.5rem / 11)); }
+  .has-photo .home-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .has-photo .home-photo img {
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
+  }
+}
 
 .back { margin-bottom: 2rem; }
 
