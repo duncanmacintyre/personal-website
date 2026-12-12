@@ -1,0 +1,113 @@
+/* Photography: the page is the viewer. Black background, one photo at a
+   time, a strip of thumbnails along the bottom. Loaded after site.css. */
+
+html, body { background: #000; color: #ddd; }
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid #ddd; outline-offset: 2px; }
+
+.top {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 0.75rem 1.25rem 0;
+}
+.top h1 { font-size: calc(15rem / 11); font-weight: 700; color: #fff; }
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 5rem 0;
+}
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+/* Fill the frame; contain keeps the whole photo visible, uncropped. */
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.info {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  max-width: 72rem;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.6rem 0 0.4rem;
+  min-height: 2.2rem;
+}
+.cap { flex: 1; }
+.count { font-variant-numeric: tabular-nums; color: #999; }
+
+/* Previous and next: tall click targets down each side, large chevrons. */
+.arrow {
+  position: absolute;
+  top: 0;
+  bottom: 2.5rem;
+  width: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.arrow:hover, .arrow:focus-visible { opacity: 1; }
+.arrow svg {
+  width: 1.75rem;
+  height: 3.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #000);
+}
+.prev { left: 0; }
+.next { right: 0; }
+.arrow[hidden] { display: none; }
+
+/* Thumbnail strip: scrolls sideways; the current photo is outlined. */
+.strip ol {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.5rem 1.25rem 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: #555 #000;
+}
+.strip li { flex: none; }
+.strip a { display: block; opacity: 0.55; }
+.strip a:hover { opacity: 0.85; }
+.strip a[aria-current="true"] { opacity: 1; outline: 2px solid #ddd; outline-offset: 1px; }
+.strip img { display: block; height: 4rem; width: auto; }
+
+.site-footer {
+  padding: 0 1.25rem 0.5rem;
+  color: #999;
+}
+
+@media (max-width: 40rem) {
+  .stage { padding: 0.5rem 0 0; }
+  .arrow { width: 3.25rem; }
+  .arrow svg { width: 1.25rem; height: 2.5rem; }
+  .info { padding: 0.5rem 1.25rem 0.25rem; flex-wrap: wrap; }
+  .strip img { height: 3rem; }
+}

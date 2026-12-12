@@ -8,3 +8,9 @@
 # Working notes for Claude: local only, never published
 /CLAUDE.md
 /PLAN.md
+
+# Full-size photo exports (masters): local only, never published
+/photography/photos/
+
+# Local Claude Code folders
+.claude/
