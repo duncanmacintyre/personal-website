@@ -4,3 +4,7 @@
 
 # Design mockups: local only, never published
 /mockups/
+
+# Working notes for Claude: local only, never published
+/CLAUDE.md
+/PLAN.md
