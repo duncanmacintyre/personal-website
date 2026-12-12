@@ -69,17 +69,45 @@ a:focus-visible {
   line-height: calc(12.6rem / 11);
 }
 
+/* Page titles 2.5 times the CV's 15 pt headings (Duncan, 2026-12-11),
+   scaled down on narrow phones so the name fits on one line where possible. */
 .simple h1 {
-  font-size: calc(15rem / 11);
+  font-size: clamp(1.75rem, 8.5vw, calc(37.5rem / 11));
   font-weight: 700;
   line-height: 1.2;
 }
 
-.home { text-align: center; }
+/* Home: slightly larger text, left-aligned, a bulleted list of pages. */
+.home { font-size: calc(13rem / 11); }
 .home h1 { text-transform: uppercase; }
-.home ul { margin-top: 1.5rem; }
+.home ul { margin-top: 1.5rem; list-style: disc; padding-left: 1.25em; }
 .home li + li { margin-top: 0.5rem; }
 .home .soon { font-style: italic; }
 
 .back { margin-bottom: 2rem; }
+
+/* Back link arrow: drawn, because the Charter web fonts have no ← (U+2190).
+   Inline-block, so the link underline covers only the word. */
+.back-arrow {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.71em;
+  margin-right: 0.3em;
+  vertical-align: -0.04em;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .simple h1 + p { margin-top: calc(8.19rem / 11); }
+
+/* Copyright footer on every page except home. The year is updated each
+   January (see CLAUDE.md). */
+.site-footer {
+  padding: 0 1.25rem 2rem;
+  text-align: center;
+  font-size: calc(9rem / 11);
+  line-height: 1.4;
+}

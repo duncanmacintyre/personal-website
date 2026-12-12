@@ -81,9 +81,10 @@
   font-weight: 700;
   text-transform: uppercase;
 }
-.cv-head .loc { margin-top: calc(8.19 * var(--u)); }
-.cv-head .tagline { margin-top: calc(9.4 * var(--u)); font-style: italic; }
-.sheet-1 .cols { margin-top: calc(29.9 * var(--u)); }
+/* Location and links: two centred lines 14 pt apart. */
+.cv-head .loc { margin-top: calc(7.49 * var(--u)); line-height: calc(14 * var(--u)); }
+.cv-head .tagline { margin-top: calc(8.7 * var(--u)); font-style: italic; }
+.sheet-1 .cols { margin-top: calc(15.9 * var(--u)); }
 
 /* Page 1 sets wrapped paragraph lines 11.2 pt apart; titles and dates 12.6. */
 .sheet-1 .bullets,
@@ -98,11 +99,17 @@
   padding-left: calc(29.7 * var(--u));
 }
 .edu .bullets > li + li { margin-top: calc(6 * var(--u)); }
+/* Hanging label; inline-block (not flex) so copied text stays on one line. */
 .courses {
   margin-top: calc(7 * var(--u));
-  display: flex;
+  padding-left: calc(81.7 * var(--u));
 }
-.courses > span { flex: none; width: calc(81.7 * var(--u)); }
+.courses > span {
+  display: inline-block;
+  width: calc(81.7 * var(--u));
+  margin-left: calc(-81.7 * var(--u));
+  margin-right: -0.278em; /* cancel the space after the label (Charter's space is 0.278 em) */
+}
 
 .pubs { margin-top: calc(15.1 * var(--u)); }
 .pubs p {
@@ -253,7 +260,7 @@
 
 @media print {
   .cv { --u: 1pt; }
-  .cv-nav { display: none; }
+  .cv-nav, .site-footer { display: none; }
   .cv .sheet { height: 612pt; overflow: hidden; break-after: page; }
   .cv .sheet:last-child { break-after: auto; }
   .cv a { color: #000; }
