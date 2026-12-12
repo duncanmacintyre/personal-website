@@ -103,6 +103,20 @@ a:focus-visible {
 }
 .simple h1 + p { margin-top: calc(8.19rem / 11); }
 
+/* Section headings on simple pages: the CV's 15 pt bold headings. */
+.simple h2 {
+  font-size: calc(15rem / 11);
+  line-height: calc(18rem / 11);
+  font-weight: 700;
+  margin-top: 2rem;
+}
+
+/* Publication list (Physics): hanging indent, as on the CV. */
+.pub-list { margin-top: calc(8.89rem / 11); }
+.pub-list li { padding-left: 1.8rem; text-indent: -1.8rem; overflow-wrap: anywhere; }
+.pub-list li + li { margin-top: 0.75rem; }
+.pub-note { margin-top: 0.75rem; font-style: italic; }
+
 /* Copyright footer on every page except home. The year is updated each
    January (see CLAUDE.md). */
 .site-footer {
